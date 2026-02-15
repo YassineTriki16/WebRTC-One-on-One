@@ -1,0 +1,15 @@
+# Dependencies
+node_modules
+
+# Environment
+.env
+
+# OS
+.DS_Store
+
+# Planning/Spec Documents (optional - uncomment to exclude)
+# PRD.md
+# api_spec.md
+# architecture.md
+# tech_spec.md
+# readme.md

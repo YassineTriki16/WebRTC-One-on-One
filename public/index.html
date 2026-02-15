@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC 1:1 Video Call</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>WebRTC 1:1</h1>
+            <div id="room-info" class="hidden">
+                Room: <span id="current-room-id">--</span>
+            </div>
+        </header>
+
+        <!-- Join Screen -->
+        <main id="join-screen">
+            <div class="card">
+                <h2>Join a Room</h2>
+                <div class="input-group">
+                    <input type="text" id="room-input" placeholder="Enter Room Name (e.g. room1)" autocomplete="off">
+                    <button id="join-btn" class="primary-btn">Join Call</button>
+                </div>
+                <p id="error-msg" class="error hidden"></p>
+                <div class="preview-area">
+                    <p class="hint">Camera preview will appear after joining.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Call Screen -->
+        <main id="call-screen" class="hidden">
+            <div class="video-grid">
+                <!-- Local Video -->
+                <div class="video-card local">
+                    <video id="local-video" autoplay playsinline muted></video>
+                    <div class="video-label">You</div>
+                    <div class="status-overlay" id="local-status"></div>
+                </div>
+                
+                <!-- Remote Video -->
+                <div class="video-card remote">
+                    <video id="remote-video" autoplay playsinline></video>
+                    <div class="video-label">Peer</div>
+                    <div class="status-overlay" id="remote-status">Waiting for peer...</div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <div id="connection-status" class="badge">Disconnected</div>
+                <button id="leave-btn" class="danger-btn">Leave Room</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
